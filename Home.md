@@ -53,3 +53,8 @@ After successfully installing, you should have the following files available on 
 | `/usr/bin/okki-refresh`         | external refresh utility    |
 | `/etc/okki-status/config.yaml`  | system-wide config          |
 | `/etc/okki-status/example.yaml` | full-fledged config example |
+
+
+# Next steps
+
+[Next: Configuration](Configuration.md)

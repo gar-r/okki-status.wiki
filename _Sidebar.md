@@ -1,5 +1,4 @@
-# Quick Links to Modules
-
+# Modules
    * [Clock](modules/Clock.md)
    * [Battery](modules/Battery.md)
    * [Volume](modules/Volume.md)
@@ -8,4 +7,4 @@
    * [Wireless](modules/Wireless.md)
    * [Layout](modules/Layout.md)
    * [Updates](modules/Updates.md)
-   ```
+
