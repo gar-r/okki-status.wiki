@@ -49,4 +49,22 @@ The provider can react to mouse click events:
 |--------------- | --------------- |
 | wpctl          | wireplumber is required |
 
+## Extras
 
+If you have media key bindings set up in your sway configuration, you may want to force a refresh of the module after one of the respective multimedia buttons are pressed.
+
+For example the following sway bindings to exactly that:
+
+```
+set $refresh /usr/bin/okki-refresh
+
+bindsym XF86AudioMute exec wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; exec $refresh volume
+bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%+; exec $refresh volume
+bindsym Shift+XF86AudioRaiseVolume exec wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 1%+; exec $refresh volume
+bindsym XF86AudioLowerVolume exec wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5%-; exec $refresh volume
+bindsym Shift+XF86AudioLowerVolume exec wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 1%-; exec $refresh volume
+
+```
+
+For more details, see the [External events](External.md) wiki page.
+You can create similar hooks in any other case when you change the volume somewhere else in the system, and you want to volume module to reflect the update immediately.
