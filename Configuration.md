@@ -68,7 +68,7 @@ The following table shows all the available attributes you can configure for a m
 | name        | string             | the name of the module (this can be used when referencing the module in external events). If not specified, the name will be the same as the provider type. A bar cannot contain multiple modules with the same name. |
 | provider    | Provider object    | describes how the module obtains the information it displays                                                                                                                                                          |
 | appearance  | Appearance object  | describes how the module looks like by default                                                                                                                                                                        |
-| variants    | Variant object     | an array of appearance variations (this is one of the two ways you can conditionally set the module's  appearance based on the displayed data)                                                                        |
+| variants    | Variant array      | an array of appearance variations (this is one of the two ways you can conditionally set the module's  appearance based on the displayed data)                                                                        |
 
 
 ## Provider
@@ -116,6 +116,18 @@ modules:
       type: clock
     appearance:
       format: '󰥔 {{ .Text }}'
+```
+
+#### Format with secondary attributes
+
+As mentioned earlier, providers always have a `Text` attribute, but can contain an arbitrary amount of additional attributes as well (depending on the provider type). You can use any of these attributes, by simply referring them by name in the `format` template:
+
+```yaml
+modules:
+  - provider:
+      type: memory
+    appearance:
+      format: '{{.Used}} / {{.Total}}'
 ```
 
 #### Short Format
@@ -223,6 +235,88 @@ The rest of the appearance related attributes are summarized below:
 
 ## Variant
 
+A variant allows you to dynamically customize the module's appearance based on the displayed content. As opposed to the `format` template introduced earlier, with variants you are not limited to only changing the displayed text, but can set any attribute of the module (including the `format` and `format_short` templates).
+
+A variant consists of two parts: an appearance object, and a regular expression pattern:
+
+| Attribute       | Type              | Description     |
+|---------------- | ---------------   | --------------- |
+| pattern         | string            | a valid go regular expression pattern |
+| appearance      | Appearance object | the appearance to apply if the pattern matches |
+
+
+The variant will only be applied, if the pattern matches the `{{.Text}}` that the module's provider supplies.
+
+To summarize, the process of picking the active appearance for a module is as follows:
+
+   1. go over the variants array in the order they are declared, and for each:
+     - check if the `pattern` matches the provider text
+     - if there is a match, pick this variant
+     - if none of the variants match, skip step 3
+   2. apply all the appearance attributes from the base appearance
+   3. apply all the appearance attributes that are defined as part of the matching variant, overriding attributes that are also defined as part of the base appearance
+
+
+By defining variants cleverly, you have countless options to configure dynamic appearance for the bar.
+The only limitation is what information the provider supplies as part of its `Text`.
+
+### Example 1
+
+Display a memory module as `urgent`, when the memory usage is above 90%:
+
+```yaml
+modules:
+  - provider:
+      type: memory
+    variants:
+      - pattern: '^(1\d\d|9\d)%$' # matches '9x%' or '100%'
+        appearance:
+          urgent: true
+```
+
+### Example 2
+
+Display a different icon based on a pattern:
+
+```yaml
+modules:
+  - provider:
+      type: ...
+    variants:
+      - pattern: '...' # pattern for icon-1
+        appearance:
+          format: 'icon-1 {{.Text}}'
+      - pattern: '...' # pattern for icon-2
+        appearance:
+          format: 'icon-2 {{.Text}}'
+```
+
+
+### Example 3
+
+Display a gradually darker background color based on the value:
+
+```yaml
+modules:
+  - provider:
+      type: ...
+    appearance:
+      color:
+        background: '#ffffff'
+    variants:
+      - pattern: '...' # pattern for step 1
+        appearance:
+          background: '#54b365'
+      - pattern: '...' # pattern for step 2
+        appearance:
+          background: '#30693a'
+      # ...
+      # ...
+      - pattern: '...' # pattern for step N
+        appearance:
+          background: '#000000'
+
+```
 
 # Next steps
 
