@@ -1,6 +1,6 @@
 # Brightness
 
-Provides volume related information.
+Provides screen brightness related information.
 
 ## Configuration
 
