@@ -33,9 +33,7 @@ For example the following sway bindings can do that:
 set $refresh /usr/bin/okki-refresh
 
 bindsym XF86MonBrightnessUp exec brightnessctl set 5%+; exec $refresh brightness
-bindsym Shift+XF86MonBrightnessUp exec brightnessctl set 1%+; exec $refresh brightness
 bindsym XF86MonBrightnessDown exec brightnessctl set 5%-; exec $refresh brightness
-bindsym Shift+XF86MonBrightnessDown exec brightnessctl set 1%-; exec $refresh brightness
 ```
 
 For more details, see the [External events](External.md) wiki page.
