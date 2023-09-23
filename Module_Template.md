@@ -14,7 +14,7 @@ A brief description of what the provider does.
 
 | Value          | Example            | Description     |
 |--------------- | ------------------ | --------------- |
-|                |                    |                 |
+| Text           |                    |                 |
 
 
 
@@ -22,5 +22,5 @@ A brief description of what the provider does.
 
 | Name           | Description     |
 |--------------- | --------------- |
-| Text           |                 |
+|                |                 |
 
