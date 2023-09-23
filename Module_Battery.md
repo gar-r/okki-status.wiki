@@ -54,6 +54,13 @@ Device state can assume the following values:
 | 6     | Pending discharge  |
 
 
+## Events
+
+| Event       | Handled?  |
+| ----------- | --------- |
+| click       | no        |
+| refresh     | no        |
+
 
 ## Dependencies
 
@@ -62,3 +69,18 @@ Device state can assume the following values:
 | dbus           | the module receives updates via dbus |
 | upower         | the module uses the UPower dbus interface to query the battery info |
 
+
+## Example
+
+```yaml
+modules:
+  - provider:
+      type: battery
+      device: battery_BAT0
+    appearance:
+      format: '{{ .Text }}'
+    variants:
+      - pattern: '^\d%$' # critically low
+        appearance:
+          urgent: true
+```

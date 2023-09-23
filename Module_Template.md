@@ -17,6 +17,14 @@ A brief description of what the provider does.
 | Text           |                    |                 |
 
 
+## Events
+
+| Event       | Handled?  |
+| ----------- | --------- |
+| click       | no        |
+| refresh     | no        |
+
+
 
 ## Dependencies
 
@@ -24,3 +32,7 @@ A brief description of what the provider does.
 |--------------- | --------------- |
 |                |                 |
 
+
+## Example
+
+A working example Configuration for the provider.

@@ -16,11 +16,31 @@ Provides screen brightness related information.
 | Text           | 55%                | the screen brightness percentage |
 
 
+## Events
+
+| Event       | Handled?  |
+| ----------- | --------- |
+| click       | no        |
+| refresh     | yes       |
+
+
 ## Dependencies
 
 | Name           | Description     |
 |--------------- | --------------- |
 | [brillo](https://gitlab.com/cameronnemo/brillo) | used to fetch screen brightness related information |
+
+
+## Example
+
+```yaml
+modules:
+  - provider:
+      type: brightness
+    appearance:
+      format: 'Brightness: {{.Text}}'
+```
+
 
 ## Extras
 
