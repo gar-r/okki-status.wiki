@@ -12,11 +12,10 @@ modules:
   - provider:
       type: battery
       device: battery_BAT0
-    appearance:
-      format: '{{ .Text }}'
     variants:
       # any%, charging
-      - pattern: '^\[\+\].*$'
+      - template: '{{.State}}'
+        pattern: '^1&'
         appearance:
           format: '󰚥 {{ .Percentage }}%'
       # above 90%
@@ -44,7 +43,7 @@ modules:
 
 Explanation:
 
-The built-in battery module's text will be similar to this: `[+]45%`, where the `[+]` indicates if the battery is currently charging, and the number shows the current capacity. The provider itself contains many additional fields, but in this example this information in itself is sufficient to achieve our goal: we can use variants to set a different icon, and additionally set the urgent attribute when the battery capacity is critically low and not charging.
+The module uses variants to control the dynamic icon. The first variant is templated, uses the `{{.State}}` variable to detect when the battery is charging by matching it against the value `1`. The rest of the variants just match different levels of percentage intervals (they use the default value for template, which is `{{.Text}}` as mentioned earlier). The last variant also adds the `urgent` appearance, when the percentage is in the single digits.
 
 
 ## Wireless signal strength as icon

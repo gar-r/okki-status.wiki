@@ -235,22 +235,24 @@ The rest of the appearance related attributes are summarized below:
 
 ## Variant
 
-A variant allows you to dynamically customize the module's appearance based on the displayed content. As opposed to the `format` template introduced earlier, with variants you are not limited to only changing the displayed text, but can set any attribute of the module (including the `format` and `format_short` templates).
+A variant allows you to dynamically customize the module's appearance based on the displayed content. As opposed to the `format` template introduced earlier, with variants you are not limited to only changing the displayed text, but can set any appearance related attribute of the module.
 
-A variant consists of two parts: an appearance object, and a regular expression pattern:
+A variant consists of up to three parts:
 
 | Attribute       | Type              | Description     |
 |---------------- | ---------------   | --------------- |
 | pattern         | string            | a valid go regular expression pattern |
+| template        | string            | an optional go text template (similar to format) to use for matching |
 | appearance      | Appearance object | the appearance to apply if the pattern matches |
 
 
-The variant will only be applied, if the pattern matches the `{{.Text}}` that the module's provider supplies.
+The variant will only be applied, if the pattern matches the text resulting from evaluating the `template`. The `template` is optional, if not defined, the provider's `{{.Text}}` will be used instead.
 
 To summarize, the process of picking the active appearance for a module is as follows:
 
    1. go over the variants array in the order they are declared, and for each:
-     - check if the `pattern` matches the provider text
+     - evaluate the `template` using the provider supplied context
+     - check if the `pattern` matches the template
      - if there is a match, pick this variant
      - if none of the variants match, skip step 3
    2. apply all the appearance attributes from the base appearance
@@ -258,7 +260,7 @@ To summarize, the process of picking the active appearance for a module is as fo
 
 
 By defining variants cleverly, you have countless options to configure dynamic appearance for the bar.
-The only limitation is what information the provider supplies as part of its `Text`.
+The only limitation is what information the provider supplies as part of its update context.
 
 ### Example 1
 
@@ -273,6 +275,24 @@ modules:
         appearance:
           urgent: true
 ```
+
+
+You can also use the variant template to set the `urgent` flag when the amount of free memory falls below a fixed value:
+
+```yaml
+modules:
+  - provider:
+      type: memory
+    variants:
+      - template: '{{if le .Free 1000000000}}low{{end}}'
+        pattern: '^low$'
+        appearance:
+          urgent: true
+```
+
+This can be useful, when you want to write a pattern that does not use the provider's `{{.Text}}`, but uses different fields (`{{.Free}}` in the above example).
+
+
 
 ### Example 2
 
