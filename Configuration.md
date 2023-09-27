@@ -250,12 +250,12 @@ The variant will only be applied, if the pattern matches the text resulting from
 
 To summarize, the process of picking the active appearance for a module is as follows:
 
-   1. go over the variants array in the order they are declared, and for each:
-     - evaluate the `template` using the provider supplied context
-     - check if the `pattern` matches the template
-     - if there is a match, pick this variant
-     - if none of the variants match, skip step 3
-   2. apply all the appearance attributes from the base appearance
+   1. apply all the appearance attributes from the base appearance
+   2. go over the variants array in the order they are declared, and for each variant
+     * Evaluate the `template` using the provider supplied context
+     * Check if the `pattern` matches the template
+     * If there is a match, pick this variant and go to Step 3
+     * If none of the variants match, finish and skip Step 3
    3. apply all the appearance attributes that are defined as part of the matching variant, overriding attributes that are also defined as part of the base appearance
 
 
