@@ -247,7 +247,8 @@ A variant consists of up to three parts:
 
 
 The variant will only be applied, if the pattern matches the text resulting from evaluating the `template`. The `template` is optional, if not defined, the provider's `{{.Text}}` will be used instead.
-Important: the `template` is only used to match the `pattern` defined in the variant, and is __not__ used for rendering the module content itself. For rendering you still need to use `format`  under the `appearance` attribute.
+
+__Important__: the `template` is only used to match the `pattern` defined in the variant, and is __not__ used for rendering the module content itself. For rendering you still need to use `format`  under the `appearance` attribute.
 
 To summarize, the process of picking the active appearance for a module is as follows:
 
