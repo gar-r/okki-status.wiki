@@ -1,3 +1,10 @@
+# Quick Links
+   * [Home](Home.md)
+   * [Configuration](Configuration.md)
+   * [External Events](External.md)
+   * [Tips](Tips.md)
+   * [Gallery](Gallery.md)
+
 # Modules
    * [Clock](Module_Clock.md)
    * [Battery](Module_Battery.md)
