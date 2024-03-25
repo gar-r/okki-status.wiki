@@ -64,5 +64,5 @@ bindsym XF86AudioLowerVolume exec wpctl set-volume -l 1.5 @DEFAULT_AUDIO_SINK@ 5
 
 ```
 
-For more details, see the [External events](External.md) wiki page.
+For more details, see the [External events](External) wiki page.
 You can create similar hooks in any other case when you change the volume somewhere else in the system, and you want to volume module to reflect the update immediately.

@@ -104,7 +104,7 @@ The `appearance` attribute controls how the module will look like on the bar. Th
 ### Format
 
 The most important attribute is the `format` attribute, which under the hood is a [go text template](https://pkg.go.dev/text/template).
-You can leverage this to create modules that display different things based on the information you get by the underlying provider. More information about this can be found in the [Tips & Tricks](Tips.md) section.
+You can leverage this to create modules that display different things based on the information you get by the underlying provider. More information about this can be found in the [Tips & Tricks](Tips) section.
 
 For now, it's enough to know that the default value of this attribute for every module is `{{.Text}}`, which means it directly displays the text it gets from the provider.
 
@@ -342,4 +342,4 @@ modules:
 
 # Next steps
 
-[Next: Tips and tricks](Tips.md)
+[Next: Tips and tricks](Tips)

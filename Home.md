@@ -97,4 +97,4 @@ Once done, reload sway, and the status bar should display the clock.
 
 # Next steps
 
-[Next: Configuration](Configuration.md)
+[Next: Configuration](Configuration)

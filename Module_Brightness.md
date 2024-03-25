@@ -56,5 +56,5 @@ bindsym XF86MonBrightnessUp exec brightnessctl set 5%+; exec $refresh brightness
 bindsym XF86MonBrightnessDown exec brightnessctl set 5%-; exec $refresh brightness
 ```
 
-For more details, see the [External events](External.md) wiki page.
+For more details, see the [External events](External) wiki page.
 You can create similar hooks in any other case when you change the brightness somewhere else in the system, and you want to volume module to reflect the update immediately.
